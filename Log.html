@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="Log">
+        <h1>Log in</h1>
+        <p>Welcome back! Please login to your account</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="Sign.html">Sign in</a> |
+        <a href="Log.html" class="active">Log in</a>
+    </nav>
+
+    <main>
+        <section>
+            <form id="loginForm">
+                <label for="loginEmail">Email or Username</label>
+                <input type="text" id="loginEmail" placeholder="Enter your email or username..." class="input-field" required>
+                
+                <div class="password-container">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password..." class="input-field" required>
+                    <span class="toggle-password" onclick="togglePassword('loginPassword', this)">👁️</span>
+                </div>
+                
+                <div class="remember-forgot">
+                    <label class="remember-me">
+                        <input type="checkbox" id="remember"> Remember me
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" id="log">Log in</button>
+                
+                <div id="loginMessage" class="message"></div>
+            </form>
+            
+            <p class="switch-page">
+                Don't have an account? <a href="Sign.html">Sign in</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 All rights reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check if already logged in
+        checkAuthRedirect();
+    </script>
+</body>
+</html>

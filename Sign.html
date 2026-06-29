@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="Sign">
+        <h1>Sign in</h1>
+        <p>Create a new account</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a> |
+        <a href="Sign.html" class="active">Sign in</a> |
+        <a href="Log.html">Log in</a>
+    </nav>
+
+    <main>
+        <section>
+            <form id="signupForm">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" placeholder="Enter your full name..." class="input-field" required>
+                
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email..." class="input-field" required>
+                <div id="emailError" class="error-message"></div>
+                
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Choose a username..." class="input-field" required minlength="4">
+                
+                <div class="password-container">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a password..." class="input-field" required minlength="8">
+                    <span class="toggle-password" onclick="togglePassword('password', this)">👁️</span>
+                </div>
+                
+                <div class="password-strength-container">
+                    <div class="strength-bar">
+                        <div id="passwordStrength" class="strength-fill"></div>
+                    </div>
+                    <small id="strengthText" class="strength-text"></small>
+                    <ul id="passwordRequirements" class="requirements-list">
+                        <li id="lengthReq">At least 8 characters</li>
+                        <li id="uppercaseReq">At least 1 uppercase letter</li>
+                        <li id="lowercaseReq">At least 1 lowercase letter</li>
+                        <li id="numberReq">At least 1 number</li>
+                        <li id="specialReq">At least 1 special character</li>
+                    </ul>
+                </div>
+                
+                <div class="password-container">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password..." class="input-field" required>
+                    <span class="toggle-password" onclick="togglePassword('confirmPassword', this)">👁️</span>
+                </div>
+                <div id="confirmPasswordError" class="error-message"></div>
+                
+                <div class="terms">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                </div>
+                
+                <button type="submit" id="signupBtn">Create Account</button>
+                
+                <div id="signupMessage" class="message"></div>
+            </form>
+            
+            <p class="switch-page">
+                Already have an account? <a href="Log.html">Log in</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 All rights reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Check if already logged in
+        checkAuthRedirect();
+    </script>
+</body>
+</html>

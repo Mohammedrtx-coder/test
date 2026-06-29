@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>🏠 Social Media</h1>
+            <div class="user-info">
+                <span id="welcomeMessage">Welcome!</span>
+                <button onclick="logout()" class="logout-btn">Logout 🚪</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="dashboard-container">
+            
+            <!-- HOME SECTION -->
+            <div id="homeSection" class="section active">
+                <div class="welcome-card">
+                    <h2>👋 Welcome Back!</h2>
+                    <div class="user-details">
+                        <p id="userFullName"><strong>Name:</strong> Loading...</p>
+                        <p id="userEmail"><strong>Email:</strong> Loading...</p>
+                        <p id="userUsername"><strong>Username:</strong> Loading...</p>
+                        <p id="lastLogin"><strong>Last Login:</strong> Loading...</p>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card" onclick="showSection('profile')">
+                        <div class="stat-icon">👤</div>
+                        <div class="stat-info"><h3>Profile</h3><p>View & edit your profile</p></div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('network')">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info"><h3>Network</h3><p>Manage connections</p></div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('messages')">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-info"><h3>Chats</h3><p>Message friends</p></div>
+                    </div>
+                    <div class="stat-card" onclick="showSection('search')">
+                        <div class="stat-icon">🔍</div>
+                        <div class="stat-info"><h3>Find People</h3><p>Discover friends</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFILE SECTION -->
+            <div id="profileSection" class="section">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="avatar"><span id="avatarLetter">A</span></div>
+                        <h2>My Profile</h2>
+                    </div>
+                    <form id="profileForm" class="profile-form">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="editFullname" class="input-field" placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="editEmail" class="input-field" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="editUsername" class="input-field" placeholder="Username" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea id="editBio" class="input-field bio-field" placeholder="Tell us about yourself..."></textarea>
+                        </div>
+                        <button type="submit" class="save-btn">💾 Save Changes</button>
+                        <div id="profileMessage" class="message"></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SEARCH SECTION -->
+            <div id="searchSection" class="section">
+                <div class="search-container-large">
+                    <h2>🔍 Find People</h2>
+                    <div class="search-box-large">
+                        <input type="text" id="searchInput" class="search-input-large" placeholder="Search by name or username..." onkeyup="searchUsers()">
+                        <span class="search-icon-large">🔍</span>
+                    </div>
+                    <div id="searchResults" class="search-results"></div>
+                </div>
+            </div>
+
+            <!-- NETWORK SECTION -->
+            <div id="networkSection" class="section">
+                <div class="network-container">
+                    <div class="network-tabs">
+                        <button onclick="showNetworkTab('followers')" class="network-tab active" id="followersTab">Followers <span id="followersCount">0</span></button>
+                        <button onclick="showNetworkTab('following')" class="network-tab" id="followingTab">Following <span id="followingCount">0</span></button>
+                        <button onclick="showNetworkTab('requests')" class="network-tab" id="requestsTab">Requests <span id="requestsCount">0</span></button>
+                    </div>
+                    <div id="followersList" class="network-list"></div>
+                    <div id="followingList" class="network-list" style="display:none;"></div>
+                    <div id="requestsList" class="network-list" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- MESSAGES SECTION -->
+            <div id="messagesSection" class="section">
+                <div class="messages-main-container">
+                    <div class="friends-sidebar">
+                        <h3>💬 Friends</h3>
+                        <div id="friendsList" class="friends-list">
+                            <p class="empty-list">No friends yet.</p>
+                        </div>
+                    </div>
+                    <div class="chat-area">
+                        <div id="chatHeader" class="chat-header">
+                            <p>Select a friend to start chatting</p>
+                        </div>
+                        <div id="editIndicator" class="edit-indicator" style="display:none;">
+                            <span>✏️ Editing message...</span>
+                            <button onclick="cancelEdit()">✕ Cancel</button>
+                        </div>
+                        <div id="chatMessages" class="chat-messages">
+                            <p class="chat-placeholder">👈 Select a friend to start chatting</p>
+                        </div>
+                        <div id="chatInput" class="chat-input-container" style="display: none;">
+                            <input type="text" id="messageInput" class="chat-input" placeholder="Type a message..." onkeypress="handleChatEnter(event)">
+                            <button onclick="sendOrEditMessage()" class="send-btn">📤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATIONS SECTION -->
+            <div id="notificationsSection" class="section">
+                <div class="notifications-container">
+                    <h2>🔔 Notifications</h2>
+                    <div id="notificationsList" class="notifications-list"></div>
+                </div>
+            </div>
+
+            <!-- SETTINGS SECTION -->
+            <div id="settingsSection" class="section">
+                <div class="settings-container">
+                    <h2>⚙️ Account Settings</h2>
+                    <div class="settings-group">
+                        <h3>Change Password</h3>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" id="currentPassword" class="input-field" placeholder="Enter current password">
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="newPassword" class="input-field" placeholder="Enter new password">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm New Password</label>
+                                <input type="password" id="confirmNewPassword" class="input-field" placeholder="Confirm new password">
+                            </div>
+                            <button type="submit" class="save-btn">🔒 Change Password</button>
+                            <div id="passwordMessage" class="message"></div>
+                        </form>
+                    </div>
+                    <div class="settings-group">
+                        <h3>🔒 Privacy</h3>
+                        <div class="setting-item">
+                            <label><input type="checkbox" id="accountPrivacy" onchange="togglePrivacy()"> Private Account</label>
+                            <p class="setting-description">Only approved followers can see your content</p>
+                        </div>
+                    </div>
+                    <div class="settings-group">
+                        <h3>Preferences</h3>
+                        <div class="setting-item">
+                            <label><input type="checkbox" id="darkMode" onchange="toggleDarkMode()"> Dark Mode</label>
+                        </div>
+                    </div>
+                    <div class="settings-group danger-zone">
+                        <h3>🚨 Danger Zone</h3>
+                        <button onclick="deleteAccount()" class="delete-btn">🗑️ Delete Account</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="#" onclick="showSection('home')" class="nav-link active" data-section="home">
+            <span class="nav-icon">🏠</span><span class="nav-text">Home</span>
+        </a>
+        <a href="#" onclick="showSection('search')" class="nav-link" data-section="search">
+            <span class="nav-icon">🔍</span><span class="nav-text">Search</span>
+        </a>
+        <a href="#" onclick="showSection('messages')" class="nav-link" data-section="messages">
+            <span class="nav-icon">💬</span><span class="nav-text">Chats</span>
+        </a>
+        <a href="#" onclick="showSection('notifications')" class="nav-link" data-section="notifications">
+            <span class="nav-icon">🔔</span><span class="nav-text">Alerts</span>
+            <span id="notificationBadge" class="mobile-badge" style="display:none;">0</span>
+        </a>
+        <a href="#" onclick="showSection('profile')" class="nav-link" data-section="profile">
+            <span class="nav-icon">👤</span><span class="nav-text">Profile</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="social.js"></script>
+    <script src="chat.js"></script>
+    <script>
+        checkAuth();
+        loadUserData();
+        loadMessages();
+        loadNotifications();
+        initializeSocialFeatures();
+        loadFriendsList();
+        if (document.getElementById('accountPrivacy')) loadPrivacySettings();
+    </script>
+</body>
+</html>
